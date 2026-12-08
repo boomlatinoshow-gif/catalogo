@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>J.B. HOUSE | Perfumería Exclusiva • Edición Navidad</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script>
         tailwind.config = {
@@ -26,20 +26,10 @@
                         marquee: {
                             '0%': { transform: 'translate3d(0%, 0, 0)' },
                             '100%': { transform: 'translate3d(-50%, 0, 0)' }
-                        },
-                        twinkle: {
-                            '0%, 100%': { opacity: '1', transform: 'scale(1)' },
-                            '50%': { opacity: '0.35', transform: 'scale(0.8)' }
-                        },
-                        floatSlow: {
-                            '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
-                            '50%': { transform: 'translateY(-4px) rotate(3deg)' }
                         }
                     },
                     animation: {
-                        marquee: 'marquee 38s linear infinite',
-                        twinkle: 'twinkle 2.4s ease-in-out infinite',
-                        floatSlow: 'floatSlow 4s ease-in-out infinite'
+                        marquee: 'marquee 40s linear infinite'
                     }
                 }
             }
@@ -56,18 +46,7 @@
             animation-play-state: paused;
         }
 
-        /* Lienzo de nieve ligero */
-        #snow-canvas {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 45;
-        }
-
-        /* Guirnalda de luces navideñas */
+        /* Guirnalda de luces navideñas estática y ligera */
         .xmas-lights {
             display: flex;
             justify-content: space-around;
@@ -93,7 +72,6 @@
             border-radius: 50% 50% 50% 50% / 35% 35% 65% 65%;
             margin-top: 2px;
             position: relative;
-            animation: bulbGlow 2.4s infinite ease-in-out;
         }
         .bulb::before {
             content: '';
@@ -107,34 +85,20 @@
         }
         .bulb-gold {
             background: #F3E5AB;
-            box-shadow: 0 0 6px #D4AF37;
         }
         .bulb-red {
             background: #ff6b6b;
-            box-shadow: 0 0 6px #c92a2a;
-            animation-delay: 0.8s;
         }
         .bulb-warm {
             background: #fff3bf;
-            box-shadow: 0 0 6px #fcc419;
-            animation-delay: 1.6s;
-        }
-        @keyframes bulbGlow {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.35; }
         }
     </style>
 </head>
 <body class="bg-darkBg text-gray-100 font-sans antialiased min-h-screen flex flex-col justify-between relative">
 
-    <!-- EFECTO DE NIEVE LIGERO -->
-    <canvas id="snow-canvas"></canvas>
-
     <!-- MODAL DE FILTRO / REGISTRO DE ACCESO OBLIGATORIO -->
-    <div id="access-modal" class="fixed inset-0 z-50 bg-black/90 flex items-center justify-center p-4 transition-opacity duration-300">
-        <div class="bg-cardBg border border-gold/50 rounded-3xl max-w-md w-full p-6 sm:p-8 text-center space-y-6 shadow-2xl relative overflow-hidden">
-            <i class="fa-solid fa-star text-gold/30 text-sm absolute top-7 right-6 animate-twinkle"></i>
-
+    <div id="access-modal" class="fixed inset-0 z-50 bg-black/90 flex items-center justify-center p-4 transition-opacity duration-150">
+        <div class="bg-cardBg border border-gold/50 rounded-3xl max-w-md w-full p-6 sm:p-8 text-center space-y-6 shadow-xl relative overflow-hidden">
             <div class="relative w-24 h-24 sm:w-28 sm:h-28 mx-auto mt-2">
                 <svg class="w-12 h-12 absolute -top-5 -right-2 z-20 transform rotate-12" viewBox="0 0 64 64" fill="none">
                     <path d="M12 44C14 24 30 12 50 16C44 26 42 36 44 44H12Z" fill="#9B1B20"/>
@@ -143,7 +107,7 @@
                     <rect x="8" y="41" width="39" height="8" rx="4" fill="#F8F9FA"/>
                 </svg>
                 <div class="w-full h-full rounded-full overflow-hidden border-2 border-gold/70 bg-darkBg flex items-center justify-center">
-                    <img src="https://i.postimg.cc/cHC7B1MH/LOGO-FONDO-NEGRO.png" alt="J.B. HOUSE Logo" class="w-full h-full object-cover">
+                    <img src="https://i.postimg.cc/cHC7B1MH/LOGO-FONDO-NEGRO.png" alt="J.B. HOUSE Logo" decoding="async" class="w-full h-full object-cover">
                 </div>
             </div>
 
@@ -164,7 +128,7 @@
                         <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-500">
                             <i class="fa-solid fa-user"></i>
                         </span>
-                        <input type="text" id="access-name" placeholder="Ej. Juan Pérez" class="w-full pl-10 pr-3 py-2.5 bg-darkBg border border-white/10 rounded-xl text-sm text-white focus:outline-none focus:border-gold transition-colors">
+                        <input type="text" id="access-name" placeholder="Ej. Juan Pérez" class="w-full pl-10 pr-3 py-2.5 bg-darkBg border border-white/10 rounded-xl text-sm text-white focus:outline-none focus:border-gold transition-colors duration-150">
                     </div>
                 </div>
 
@@ -174,13 +138,13 @@
                         <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-500">
                             <i class="fa-solid fa-id-card"></i>
                         </span>
-                        <input type="text" id="access-id" placeholder="Ej. 060xxxxxxx" class="w-full pl-10 pr-3 py-2.5 bg-darkBg border border-white/10 rounded-xl text-sm text-white focus:outline-none focus:border-gold transition-colors">
+                        <input type="text" id="access-id" placeholder="Ej. 060xxxxxxx" class="w-full pl-10 pr-3 py-2.5 bg-darkBg border border-white/10 rounded-xl text-sm text-white focus:outline-none focus:border-gold transition-colors duration-150">
                     </div>
                 </div>
 
                 <p id="access-error" class="text-xs text-red-400 font-medium hidden text-center pt-1"><i class="fa-solid fa-triangle-exclamation mr-1"></i> Por favor completa ambos campos obligatorios.</p>
 
-                <button type="button" onclick="validateAccess()" class="w-full bg-gradient-to-r from-gold-dark via-gold to-gold-light text-darkBg font-bold py-3 px-4 rounded-xl shadow-lg hover:opacity-95 transition-all flex items-center justify-center space-x-2 mt-4 text-sm sm:text-base">
+                <button type="button" onclick="validateAccess()" class="w-full bg-gradient-to-r from-gold-dark via-gold to-gold-light text-darkBg font-bold py-3 px-4 rounded-xl shadow hover:opacity-95 transition-opacity duration-150 flex items-center justify-center space-x-2 mt-4 text-sm sm:text-base">
                     <span>Ingresar al Catálogo Navideño</span>
                     <i class="fa-solid fa-gift text-xs"></i>
                 </button>
@@ -192,26 +156,26 @@
 
     <!-- MODAL VISOR DE IMAGEN EN GRANDE (LIGHTBOX) -->
     <div id="image-lightbox" onclick="closeLightbox(event)" class="fixed inset-0 z-50 bg-black/95 hidden flex flex-col items-center justify-center p-4">
-        <button type="button" onclick="forceCloseLightbox()" class="absolute top-4 right-4 sm:top-6 sm:right-6 bg-cardBg border border-gold/40 hover:bg-gold hover:text-darkBg text-white w-10 h-10 rounded-full flex items-center justify-center transition-all z-20">
+        <button type="button" onclick="forceCloseLightbox()" class="absolute top-4 right-4 sm:top-6 sm:right-6 bg-cardBg border border-gold/40 hover:bg-gold hover:text-darkBg text-white w-10 h-10 rounded-full flex items-center justify-center transition-colors duration-150 z-20">
             <i class="fa-solid fa-xmark text-xl"></i>
         </button>
 
         <div onclick="event.stopPropagation()" class="relative max-w-2xl w-full flex flex-col items-center space-y-4">
             <div class="relative w-full flex items-center justify-center bg-cardBg/80 border border-gold/25 rounded-2xl overflow-hidden">
-                <img id="lightbox-img" src="" alt="Vista ampliada" class="max-h-[72vh] w-auto object-contain">
+                <img id="lightbox-img" src="" alt="Vista ampliada" decoding="async" class="max-h-[72vh] w-auto object-contain">
                 
-                <button type="button" id="lb-prev" onclick="switchLightboxImage()" class="absolute left-3 top-1/2 -translate-y-1/2 bg-black/75 hover:bg-gold hover:text-darkBg text-white border border-white/10 w-10 h-10 sm:w-12 sm:h-12 rounded-full flex items-center justify-center transition-all">
+                <button type="button" id="lb-prev" onclick="switchLightboxImage()" class="absolute left-3 top-1/2 -translate-y-1/2 bg-black/75 hover:bg-gold hover:text-darkBg text-white border border-white/10 w-10 h-10 sm:w-12 sm:h-12 rounded-full flex items-center justify-center transition-colors duration-150">
                     <i class="fa-solid fa-chevron-left text-base"></i>
                 </button>
-                <button type="button" id="lb-next" onclick="switchLightboxImage()" class="absolute right-3 top-1/2 -translate-y-1/2 bg-black/75 hover:bg-gold hover:text-darkBg text-white border border-white/10 w-10 h-10 sm:w-12 sm:h-12 rounded-full flex items-center justify-center transition-all">
+                <button type="button" id="lb-next" onclick="switchLightboxImage()" class="absolute right-3 top-1/2 -translate-y-1/2 bg-black/75 hover:bg-gold hover:text-darkBg text-white border border-white/10 w-10 h-10 sm:w-12 sm:h-12 rounded-full flex items-center justify-center transition-colors duration-150">
                     <i class="fa-solid fa-chevron-right text-base"></i>
                 </button>
             </div>
 
             <div class="text-center space-y-2">
                 <div id="lb-dots" class="flex justify-center space-x-2">
-                    <span id="lb-dot1" class="w-2.5 h-2.5 rounded-full bg-gold transition-all"></span>
-                    <span id="lb-dot2" class="w-2.5 h-2.5 rounded-full bg-white/30 transition-all"></span>
+                    <span id="lb-dot1" class="w-2.5 h-2.5 rounded-full bg-gold"></span>
+                    <span id="lb-dot2" class="w-2.5 h-2.5 rounded-full bg-white/30"></span>
                 </div>
                 <p id="lightbox-house" class="text-xs text-gold uppercase tracking-widest font-semibold"></p>
                 <h4 id="lightbox-title" class="font-serif text-lg sm:text-xl font-bold text-white"></h4>
@@ -219,8 +183,8 @@
         </div>
     </div>
 
-    <!-- HEADER CON LUCES NAVIDEÑAS -->
-    <header class="sticky top-0 z-40 bg-darkBg border-b border-gold/25 shadow-lg">
+    <!-- HEADER CON LUCES NAVIDEÑAS Y GORRO -->
+    <header class="sticky top-0 z-40 bg-darkBg border-b border-gold/25 shadow-md">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
             <div class="flex items-center space-x-3">
                 <div class="relative w-11 h-11">
@@ -230,19 +194,18 @@
                         <rect x="8" y="41" width="39" height="8" rx="4" fill="#F8F9FA"/>
                     </svg>
                     <div class="w-11 h-11 rounded-full overflow-hidden border border-gold/50 bg-darkBg flex items-center justify-center">
-                        <img src="https://i.postimg.cc/cHC7B1MH/LOGO-FONDO-NEGRO.png" alt="J.B. HOUSE Logo" class="w-full h-full object-cover">
+                        <img src="https://i.postimg.cc/cHC7B1MH/LOGO-FONDO-NEGRO.png" alt="J.B. HOUSE Logo" decoding="async" class="w-full h-full object-cover">
                     </div>
                 </div>
                 <div>
                     <div class="flex items-center space-x-2">
                         <h1 class="font-serif text-xl sm:text-2xl tracking-wider text-gold font-bold">J.B. HOUSE</h1>
-                        <i class="fa-solid fa-snowflake text-gold-light/70 text-xs"></i>
                     </div>
                     <p class="text-xs text-gray-400 tracking-widest uppercase">PERFUMERÍA ÁRABE ORIGINAL</p>
                 </div>
             </div>
 
-            <button type="button" onclick="toggleCart()" class="relative bg-cardBg border border-gold/50 hover:border-gold px-4 py-2.5 rounded-full flex items-center space-x-2 transition-colors group">
+            <button type="button" onclick="toggleCart()" class="relative bg-cardBg border border-gold/50 hover:border-gold px-4 py-2.5 rounded-full flex items-center space-x-2 transition-colors duration-150 group">
                 <i class="fa-solid fa-gift text-gold text-lg"></i>
                 <span class="text-sm font-medium hidden sm:inline">Pedido</span>
                 <span id="cart-count" class="absolute -top-1.5 -right-1.5 bg-gradient-to-r from-xmasRed to-red-700 border border-gold/50 text-white text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center">0</span>
@@ -277,19 +240,6 @@
 
     <!-- HERO SECTION NAVIDEÑA -->
     <section class="relative py-12 sm:py-20 px-4 text-center bg-gradient-to-b from-[#1c1314] via-cardBg to-darkBg border-b border-gold/15 overflow-hidden">
-        <div class="hidden sm:flex flex-col items-center absolute top-0 left-10 opacity-75 animate-floatSlow pointer-events-none">
-            <div class="w-px h-12 bg-gradient-to-b from-gold/60 to-gold"></div>
-            <div class="w-6 h-6 rounded-full bg-gradient-to-br from-gold-light via-gold to-gold-dark flex items-center justify-center">
-                <i class="fa-solid fa-star text-[9px] text-darkBg"></i>
-            </div>
-        </div>
-        <div class="hidden sm:flex flex-col items-center absolute top-0 right-10 opacity-75 animate-floatSlow pointer-events-none" style="animation-delay: 1.5s;">
-            <div class="w-px h-16 bg-gradient-to-b from-gold/60 to-red-500"></div>
-            <div class="w-7 h-7 rounded-full bg-gradient-to-br from-red-500 via-xmasRed to-red-950 border border-gold/40 flex items-center justify-center">
-                <i class="fa-solid fa-snowflake text-[10px] text-gold-light"></i>
-            </div>
-        </div>
-
         <div class="max-w-3xl mx-auto space-y-6 flex flex-col items-center relative z-10">
             <div class="inline-flex items-center space-x-2 bg-gradient-to-r from-xmasRed/40 via-gold/15 to-xmasRed/40 border border-gold/40 px-4 py-1.5 rounded-full">
                 <i class="fa-solid fa-tree text-emerald-400 text-xs"></i>
@@ -307,7 +257,7 @@
                     <rect x="8" y="41" width="39" height="8.5" rx="4" fill="#F8F9FA"/>
                 </svg>
                 <div class="w-full h-full rounded-full overflow-hidden border-2 border-gold/60 bg-darkBg flex items-center justify-center">
-                    <img src="https://i.postimg.cc/cHC7B1MH/LOGO-FONDO-NEGRO.png" alt="J.B. HOUSE Logo Principal" class="w-full h-full object-cover">
+                    <img src="https://i.postimg.cc/cHC7B1MH/LOGO-FONDO-NEGRO.png" alt="J.B. HOUSE Logo Principal" decoding="async" class="w-full h-full object-cover">
                 </div>
             </div>
 
@@ -329,7 +279,6 @@
         <!-- BLOQUE DE CONFIANZA Y GARANTÍA -->
         <section class="mb-8 grid grid-cols-1 md:grid-cols-3 gap-4">
             <div class="bg-cardBg border border-gold/30 rounded-2xl p-5 flex items-start space-x-3.5 relative overflow-hidden">
-                <i class="fa-solid fa-snowflake text-gold/10 text-4xl absolute -bottom-2 -right-2"></i>
                 <div class="w-10 h-10 rounded-xl bg-gold/15 border border-gold/35 flex items-center justify-center text-gold shrink-0">
                     <i class="fa-solid fa-shield-halved text-base"></i>
                 </div>
@@ -340,7 +289,6 @@
             </div>
 
             <div class="bg-cardBg border border-gold/30 rounded-2xl p-5 flex items-start space-x-3.5 relative overflow-hidden">
-                <i class="fa-solid fa-gift text-gold/10 text-4xl absolute -bottom-2 -right-2"></i>
                 <div class="w-10 h-10 rounded-xl bg-xmasRed/25 border border-gold/35 flex items-center justify-center text-gold shrink-0">
                     <i class="fa-solid fa-sleigh text-base"></i>
                 </div>
@@ -351,7 +299,6 @@
             </div>
 
             <div class="bg-cardBg border border-gold/30 rounded-2xl p-5 flex items-start space-x-3.5 relative overflow-hidden">
-                <i class="fa-solid fa-star text-gold/10 text-4xl absolute -bottom-2 -right-2"></i>
                 <div class="w-10 h-10 rounded-xl bg-gold/15 border border-gold/35 flex items-center justify-center text-gold shrink-0">
                     <i class="fa-solid fa-headset text-base"></i>
                 </div>
@@ -369,11 +316,11 @@
                     <i class="fa-solid fa-magnifying-glass"></i>
                 </span>
                 <input type="text" id="search-input" oninput="filterProducts()" placeholder="Buscar perfume, nota o casa..." 
-                    class="w-full pl-10 pr-4 py-2.5 bg-cardBg border border-gold/20 rounded-xl focus:outline-none focus:border-gold text-sm text-white placeholder-gray-500 transition-colors">
+                    class="w-full pl-10 pr-4 py-2.5 bg-cardBg border border-gold/20 rounded-xl focus:outline-none focus:border-gold text-sm text-white placeholder-gray-500 transition-colors duration-150">
             </div>
 
             <div class="flex flex-wrap gap-2 w-full md:w-auto justify-center">
-                <button type="button" onclick="resetAllFilters()" id="btn-all" class="brand-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all bg-gold text-darkBg font-semibold">
+                <button type="button" onclick="resetAllFilters()" id="btn-all" class="brand-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-colors duration-150 bg-gold text-darkBg font-semibold">
                     <i class="fa-solid fa-rotate-left mr-1"></i> Todas las Marcas
                 </button>
             </div>
@@ -382,21 +329,21 @@
         <!-- FILTROS RÁPIDOS POR GÉNERO Y DISPONIBILIDAD -->
         <div class="flex flex-wrap items-center justify-between gap-3 mb-6 bg-cardBg/70 border border-gold/20 p-3 rounded-2xl">
             <div class="flex flex-wrap gap-2">
-                <button type="button" onclick="setGender('all')" id="gender-all" class="gender-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all bg-gold text-darkBg">
+                <button type="button" onclick="setGender('all')" id="gender-all" class="gender-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-colors duration-150 bg-gold text-darkBg">
                     Todos
                 </button>
-                <button type="button" onclick="setGender('hombre')" id="gender-hombre" class="gender-btn px-3.5 py-1.5 rounded-xl text-xs font-medium transition-all bg-darkBg text-gray-300 border border-white/10 hover:border-gold/50">
+                <button type="button" onclick="setGender('hombre')" id="gender-hombre" class="gender-btn px-3.5 py-1.5 rounded-xl text-xs font-medium transition-colors duration-150 bg-darkBg text-gray-300 border border-white/10 hover:border-gold/50">
                     👨 Hombre
                 </button>
-                <button type="button" onclick="setGender('mujer')" id="gender-mujer" class="gender-btn px-3.5 py-1.5 rounded-xl text-xs font-medium transition-all bg-darkBg text-gray-300 border border-white/10 hover:border-gold/50">
+                <button type="button" onclick="setGender('mujer')" id="gender-mujer" class="gender-btn px-3.5 py-1.5 rounded-xl text-xs font-medium transition-colors duration-150 bg-darkBg text-gray-300 border border-white/10 hover:border-gold/50">
                     👩 Mujer
                 </button>
-                <button type="button" onclick="setGender('unisex')" id="gender-unisex" class="gender-btn px-3.5 py-1.5 rounded-xl text-xs font-medium transition-all bg-darkBg text-gray-300 border border-white/10 hover:border-gold/50">
+                <button type="button" onclick="setGender('unisex')" id="gender-unisex" class="gender-btn px-3.5 py-1.5 rounded-xl text-xs font-medium transition-colors duration-150 bg-darkBg text-gray-300 border border-white/10 hover:border-gold/50">
                     ✨ Unisex
                 </button>
             </div>
 
-            <button type="button" onclick="toggleOnlyAvailable()" id="btn-available" class="px-3.5 py-1.5 rounded-xl text-xs font-medium transition-all bg-darkBg text-gray-300 border border-white/10 hover:border-green-500/50 flex items-center space-x-1.5">
+            <button type="button" onclick="toggleOnlyAvailable()" id="btn-available" class="px-3.5 py-1.5 rounded-xl text-xs font-medium transition-colors duration-150 bg-darkBg text-gray-300 border border-white/10 hover:border-green-500/50 flex items-center space-x-1.5">
                 <i class="fa-solid fa-circle-check text-green-400"></i>
                 <span>Solo Disponibles</span>
             </button>
@@ -412,120 +359,120 @@
                     <!-- GRUPO 1 DE LOGOS -->
                     <div class="flex space-x-6 sm:space-x-10 items-center">
                         <button type="button" onclick="setBrand('Abyat')" class="brand-logo-btn group flex flex-col items-center space-y-1.5 focus:outline-none shrink-0" data-brand="Abyat">
-                            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-darkBg border border-white/10 p-2 flex items-center justify-center group-hover:border-gold transition-colors">
-                                <img src="https://i.postimg.cc/BQQQMTwF/image-fd071dae.jpg" alt="Abyat" loading="lazy" decoding="async" class="max-h-full max-w-full object-contain">
+                            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-darkBg border border-white/10 p-2 flex items-center justify-center group-hover:border-gold transition-colors duration-150">
+                                <img src="https://i.postimg.cc/BQQQMTwF/image-fd071dae.jpg" alt="Abyat" decoding="async" class="max-h-full max-w-full object-contain">
                             </div>
                             <span class="text-[11px] text-gray-400 group-hover:text-gold uppercase tracking-wider font-medium">Abyat</span>
                         </button>
 
                         <button type="button" onclick="setBrand('Afnan')" class="brand-logo-btn group flex flex-col items-center space-y-1.5 focus:outline-none shrink-0" data-brand="Afnan">
-                            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-darkBg border border-white/10 p-2 flex items-center justify-center group-hover:border-gold transition-colors">
-                                <img src="https://i.postimg.cc/T3BddZ29/image-e24bbfc5.jpg" alt="Afnan" loading="lazy" decoding="async" class="max-h-full max-w-full object-contain">
+                            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-darkBg border border-white/10 p-2 flex items-center justify-center group-hover:border-gold transition-colors duration-150">
+                                <img src="https://i.postimg.cc/T3BddZ29/image-e24bbfc5.jpg" alt="Afnan" decoding="async" class="max-h-full max-w-full object-contain">
                             </div>
                             <span class="text-[11px] text-gray-400 group-hover:text-gold uppercase tracking-wider font-medium">Afnan</span>
                         </button>
 
                         <button type="button" onclick="setBrand('Bharara')" class="brand-logo-btn group flex flex-col items-center space-y-1.5 focus:outline-none shrink-0" data-brand="Bharara">
-                            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-darkBg border border-white/10 p-2 flex items-center justify-center group-hover:border-gold transition-colors">
-                                <img src="https://i.postimg.cc/nrdx6WwH/image-e806256b.jpg" alt="Bharara" loading="lazy" decoding="async" class="max-h-full max-w-full object-contain">
+                            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-darkBg border border-white/10 p-2 flex items-center justify-center group-hover:border-gold transition-colors duration-150">
+                                <img src="https://i.postimg.cc/nrdx6WwH/image-e806256b.jpg" alt="Bharara" decoding="async" class="max-h-full max-w-full object-contain">
                             </div>
                             <span class="text-[11px] text-gray-400 group-hover:text-gold uppercase tracking-wider font-medium">Bharara</span>
                         </button>
 
                         <button type="button" onclick="setBrand('Armaf')" class="brand-logo-btn group flex flex-col items-center space-y-1.5 focus:outline-none shrink-0" data-brand="Armaf">
-                            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-darkBg border border-white/10 p-2 flex items-center justify-center group-hover:border-gold transition-colors">
-                                <img src="https://i.postimg.cc/8kwTJFk3/image-fb4cd271.jpg" alt="Armaf" loading="lazy" decoding="async" class="max-h-full max-w-full object-contain">
+                            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-darkBg border border-white/10 p-2 flex items-center justify-center group-hover:border-gold transition-colors duration-150">
+                                <img src="https://i.postimg.cc/8kwTJFk3/image-fb4cd271.jpg" alt="Armaf" decoding="async" class="max-h-full max-w-full object-contain">
                             </div>
                             <span class="text-[11px] text-gray-400 group-hover:text-gold uppercase tracking-wider font-medium">Armaf</span>
                         </button>
 
                         <button type="button" onclick="setBrand('Camara')" class="brand-logo-btn group flex flex-col items-center space-y-1.5 focus:outline-none shrink-0" data-brand="Camara">
-                            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-darkBg border border-white/10 p-2 flex items-center justify-center group-hover:border-gold transition-colors">
-                                <img src="https://i.postimg.cc/ZYjJB9Kv/image-e097b1f7.jpg" alt="Camara" loading="lazy" decoding="async" class="max-h-full max-w-full object-contain">
+                            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-darkBg border border-white/10 p-2 flex items-center justify-center group-hover:border-gold transition-colors duration-150">
+                                <img src="https://i.postimg.cc/ZYjJB9Kv/image-e097b1f7.jpg" alt="Camara" decoding="async" class="max-h-full max-w-full object-contain">
                             </div>
                             <span class="text-[11px] text-gray-400 group-hover:text-gold uppercase tracking-wider font-medium">Camara</span>
                         </button>
 
                         <button type="button" onclick="setBrand('Cavayelo')" class="brand-logo-btn group flex flex-col items-center space-y-1.5 focus:outline-none shrink-0" data-brand="Cavayelo">
-                            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-darkBg border border-white/10 p-2 flex items-center justify-center group-hover:border-gold transition-colors">
-                                <img src="https://i.postimg.cc/s2prVx0H/image-75286dbe.jpg" alt="Cavayelo" loading="lazy" decoding="async" class="max-h-full max-w-full object-contain">
+                            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-darkBg border border-white/10 p-2 flex items-center justify-center group-hover:border-gold transition-colors duration-150">
+                                <img src="https://i.postimg.cc/s2prVx0H/image-75286dbe.jpg" alt="Cavayelo" decoding="async" class="max-h-full max-w-full object-contain">
                             </div>
                             <span class="text-[11px] text-gray-400 group-hover:text-gold uppercase tracking-wider font-medium">Cavayelo</span>
                         </button>
 
                         <button type="button" onclick="setBrand('Dumont')" class="brand-logo-btn group flex flex-col items-center space-y-1.5 focus:outline-none shrink-0" data-brand="Dumont">
-                            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-darkBg border border-white/10 p-2 flex items-center justify-center group-hover:border-gold transition-colors">
-                                <img src="https://i.postimg.cc/T1PMq92s/image-3819f99e.jpg" alt="Dumont" loading="lazy" decoding="async" class="max-h-full max-w-full object-contain">
+                            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-darkBg border border-white/10 p-2 flex items-center justify-center group-hover:border-gold transition-colors duration-150">
+                                <img src="https://i.postimg.cc/T1PMq92s/image-3819f99e.jpg" alt="Dumont" decoding="async" class="max-h-full max-w-full object-contain">
                             </div>
                             <span class="text-[11px] text-gray-400 group-hover:text-gold uppercase tracking-wider font-medium">Dumont</span>
                         </button>
 
                         <button type="button" onclick="setBrand('Emper')" class="brand-logo-btn group flex flex-col items-center space-y-1.5 focus:outline-none shrink-0" data-brand="Emper">
-                            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-darkBg border border-white/10 p-2 flex items-center justify-center group-hover:border-gold transition-colors">
-                                <img src="https://i.postimg.cc/05tq5Lcq/image-f3850bfe.jpg" alt="Emper" loading="lazy" decoding="async" class="max-h-full max-w-full object-contain">
+                            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-darkBg border border-white/10 p-2 flex items-center justify-center group-hover:border-gold transition-colors duration-150">
+                                <img src="https://i.postimg.cc/05tq5Lcq/image-f3850bfe.jpg" alt="Emper" decoding="async" class="max-h-full max-w-full object-contain">
                             </div>
                             <span class="text-[11px] text-gray-400 group-hover:text-gold uppercase tracking-wider font-medium">Emper</span>
                         </button>
 
                         <button type="button" onclick="setBrand('Frais et Frais')" class="brand-logo-btn group flex flex-col items-center space-y-1.5 focus:outline-none shrink-0" data-brand="Frais et Frais">
-                            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-darkBg border border-white/10 p-2 flex items-center justify-center group-hover:border-gold transition-colors">
-                                <img src="https://i.postimg.cc/QxwG1cLN/image-2a46a12b.jpg" alt="Frais et Frais" loading="lazy" decoding="async" class="max-h-full max-w-full object-contain">
+                            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-darkBg border border-white/10 p-2 flex items-center justify-center group-hover:border-gold transition-colors duration-150">
+                                <img src="https://i.postimg.cc/QxwG1cLN/image-2a46a12b.jpg" alt="Frais et Frais" decoding="async" class="max-h-full max-w-full object-contain">
                             </div>
                             <span class="text-[11px] text-gray-400 group-hover:text-gold uppercase tracking-wider font-medium">Frais et Frais</span>
                         </button>
 
                         <button type="button" onclick="setBrand('French Avenue')" class="brand-logo-btn group flex flex-col items-center space-y-1.5 focus:outline-none shrink-0" data-brand="French Avenue">
-                            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-darkBg border border-white/10 p-2 flex items-center justify-center group-hover:border-gold transition-colors">
-                                <img src="https://i.postimg.cc/Px20xwzT/image-bef93078.jpg" alt="French Avenue" loading="lazy" decoding="async" class="max-h-full max-w-full object-contain">
+                            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-darkBg border border-white/10 p-2 flex items-center justify-center group-hover:border-gold transition-colors duration-150">
+                                <img src="https://i.postimg.cc/Px20xwzT/image-bef93078.jpg" alt="French Avenue" decoding="async" class="max-h-full max-w-full object-contain">
                             </div>
                             <span class="text-[11px] text-gray-400 group-hover:text-gold uppercase tracking-wider font-medium">French Avenue</span>
                         </button>
 
                         <button type="button" onclick="setBrand('L’Haya')" class="brand-logo-btn group flex flex-col items-center space-y-1.5 focus:outline-none shrink-0" data-brand="L’Haya">
-                            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-darkBg border border-white/10 p-2 flex items-center justify-center group-hover:border-gold transition-colors">
-                                <img src="https://i.postimg.cc/fT31zkV8/image-2712a069.jpg" alt="L’Haya" loading="lazy" decoding="async" class="max-h-full max-w-full object-contain">
+                            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-darkBg border border-white/10 p-2 flex items-center justify-center group-hover:border-gold transition-colors duration-150">
+                                <img src="https://i.postimg.cc/fT31zkV8/image-2712a069.jpg" alt="L’Haya" decoding="async" class="max-h-full max-w-full object-contain">
                             </div>
                             <span class="text-[11px] text-gray-400 group-hover:text-gold uppercase tracking-wider font-medium">L’Haya</span>
                         </button>
 
                         <button type="button" onclick="setBrand('Lattafa')" class="brand-logo-btn group flex flex-col items-center space-y-1.5 focus:outline-none shrink-0" data-brand="Lattafa">
-                            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-darkBg border border-white/10 p-2 flex items-center justify-center group-hover:border-gold transition-colors">
-                                <img src="https://i.postimg.cc/PqH7Q42b/image-fdf15c33.jpg" alt="Lattafa" loading="lazy" decoding="async" class="max-h-full max-w-full object-contain">
+                            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-darkBg border border-white/10 p-2 flex items-center justify-center group-hover:border-gold transition-colors duration-150">
+                                <img src="https://i.postimg.cc/PqH7Q42b/image-fdf15c33.jpg" alt="Lattafa" decoding="async" class="max-h-full max-w-full object-contain">
                             </div>
                             <span class="text-[11px] text-gray-400 group-hover:text-gold uppercase tracking-wider font-medium">Lattafa</span>
                         </button>
 
                         <button type="button" onclick="setBrand('Maison Alhambra')" class="brand-logo-btn group flex flex-col items-center space-y-1.5 focus:outline-none shrink-0" data-brand="Maison Alhambra">
-                            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-darkBg border border-white/10 p-2 flex items-center justify-center group-hover:border-gold transition-colors">
-                                <img src="https://i.postimg.cc/8kYn0DZ4/image-514baed0.jpg" alt="Maison Alhambra" loading="lazy" decoding="async" class="max-h-full max-w-full object-contain">
+                            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-darkBg border border-white/10 p-2 flex items-center justify-center group-hover:border-gold transition-colors duration-150">
+                                <img src="https://i.postimg.cc/8kYn0DZ4/image-514baed0.jpg" alt="Maison Alhambra" decoding="async" class="max-h-full max-w-full object-contain">
                             </div>
                             <span class="text-[11px] text-gray-400 group-hover:text-gold uppercase tracking-wider font-medium">Maison Alhambra</span>
                         </button>
 
                         <button type="button" onclick="setBrand('Mirada')" class="brand-logo-btn group flex flex-col items-center space-y-1.5 focus:outline-none shrink-0" data-brand="Mirada">
-                            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-darkBg border border-white/10 p-2 flex items-center justify-center group-hover:border-gold transition-colors">
-                                <img src="https://i.postimg.cc/Bn97Jp92/image-25959e4c.jpg" alt="Mirada" loading="lazy" decoding="async" class="max-h-full max-w-full object-contain">
+                            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-darkBg border border-white/10 p-2 flex items-center justify-center group-hover:border-gold transition-colors duration-150">
+                                <img src="https://i.postimg.cc/Bn97Jp92/image-25959e4c.jpg" alt="Mirada" decoding="async" class="max-h-full max-w-full object-contain">
                             </div>
                             <span class="text-[11px] text-gray-400 group-hover:text-gold uppercase tracking-wider font-medium">Mirada</span>
                         </button>
 
                         <button type="button" onclick="setBrand('Náutica')" class="brand-logo-btn group flex flex-col items-center space-y-1.5 focus:outline-none shrink-0" data-brand="Náutica">
-                            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-darkBg border border-white/10 p-2 flex items-center justify-center group-hover:border-gold transition-colors">
-                                <img src="https://i.postimg.cc/SssDgt8f/image-ce63ae47.jpg" alt="Náutica" loading="lazy" decoding="async" class="max-h-full max-w-full object-contain">
+                            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-darkBg border border-white/10 p-2 flex items-center justify-center group-hover:border-gold transition-colors duration-150">
+                                <img src="https://i.postimg.cc/SssDgt8f/image-ce63ae47.jpg" alt="Náutica" decoding="async" class="max-h-full max-w-full object-contain">
                             </div>
                             <span class="text-[11px] text-gray-400 group-hover:text-gold uppercase tracking-wider font-medium">Náutica</span>
                         </button>
 
                         <button type="button" onclick="setBrand('Rasasi')" class="brand-logo-btn group flex flex-col items-center space-y-1.5 focus:outline-none shrink-0" data-brand="Rasasi">
-                            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-darkBg border border-white/10 p-2 flex items-center justify-center group-hover:border-gold transition-colors">
-                                <img src="https://i.postimg.cc/PJvKjpSD/image-241b30dc.jpg" alt="Rasasi" loading="lazy" decoding="async" class="max-h-full max-w-full object-contain">
+                            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-darkBg border border-white/10 p-2 flex items-center justify-center group-hover:border-gold transition-colors duration-150">
+                                <img src="https://i.postimg.cc/PJvKjpSD/image-241b30dc.jpg" alt="Rasasi" decoding="async" class="max-h-full max-w-full object-contain">
                             </div>
                             <span class="text-[11px] text-gray-400 group-hover:text-gold uppercase tracking-wider font-medium">Rasasi</span>
                         </button>
 
                         <button type="button" onclick="setBrand('Rayhaan')" class="brand-logo-btn group flex flex-col items-center space-y-1.5 focus:outline-none shrink-0" data-brand="Rayhaan">
-                            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-darkBg border border-white/10 p-2 flex items-center justify-center group-hover:border-gold transition-colors">
-                                <img src="https://i.postimg.cc/L4qMXx7j/image-7e5463a8.jpg" alt="Rayhaan" loading="lazy" decoding="async" class="max-h-full max-w-full object-contain">
+                            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-darkBg border border-white/10 p-2 flex items-center justify-center group-hover:border-gold transition-colors duration-150">
+                                <img src="https://i.postimg.cc/L4qMXx7j/image-7e5463a8.jpg" alt="Rayhaan" decoding="async" class="max-h-full max-w-full object-contain">
                             </div>
                             <span class="text-[11px] text-gray-400 group-hover:text-gold uppercase tracking-wider font-medium">Rayhaan</span>
                         </button>
@@ -534,120 +481,120 @@
                     <!-- GRUPO 2 DE LOGOS (DUPLICADO PARA BUCLE INFINITO FLUIDO) -->
                     <div class="flex space-x-6 sm:space-x-10 items-center pl-6">
                         <button type="button" onclick="setBrand('Abyat')" class="brand-logo-btn group flex flex-col items-center space-y-1.5 focus:outline-none shrink-0" data-brand="Abyat">
-                            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-darkBg border border-white/10 p-2 flex items-center justify-center group-hover:border-gold transition-colors">
-                                <img src="https://i.postimg.cc/BQQQMTwF/image-fd071dae.jpg" alt="Abyat" loading="lazy" decoding="async" class="max-h-full max-w-full object-contain">
+                            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-darkBg border border-white/10 p-2 flex items-center justify-center group-hover:border-gold transition-colors duration-150">
+                                <img src="https://i.postimg.cc/BQQQMTwF/image-fd071dae.jpg" alt="Abyat" decoding="async" class="max-h-full max-w-full object-contain">
                             </div>
                             <span class="text-[11px] text-gray-400 group-hover:text-gold uppercase tracking-wider font-medium">Abyat</span>
                         </button>
 
                         <button type="button" onclick="setBrand('Afnan')" class="brand-logo-btn group flex flex-col items-center space-y-1.5 focus:outline-none shrink-0" data-brand="Afnan">
-                            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-darkBg border border-white/10 p-2 flex items-center justify-center group-hover:border-gold transition-colors">
-                                <img src="https://i.postimg.cc/T3BddZ29/image-e24bbfc5.jpg" alt="Afnan" loading="lazy" decoding="async" class="max-h-full max-w-full object-contain">
+                            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-darkBg border border-white/10 p-2 flex items-center justify-center group-hover:border-gold transition-colors duration-150">
+                                <img src="https://i.postimg.cc/T3BddZ29/image-e24bbfc5.jpg" alt="Afnan" decoding="async" class="max-h-full max-w-full object-contain">
                             </div>
                             <span class="text-[11px] text-gray-400 group-hover:text-gold uppercase tracking-wider font-medium">Afnan</span>
                         </button>
 
                         <button type="button" onclick="setBrand('Bharara')" class="brand-logo-btn group flex flex-col items-center space-y-1.5 focus:outline-none shrink-0" data-brand="Bharara">
-                            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-darkBg border border-white/10 p-2 flex items-center justify-center group-hover:border-gold transition-colors">
-                                <img src="https://i.postimg.cc/nrdx6WwH/image-e806256b.jpg" alt="Bharara" loading="lazy" decoding="async" class="max-h-full max-w-full object-contain">
+                            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-darkBg border border-white/10 p-2 flex items-center justify-center group-hover:border-gold transition-colors duration-150">
+                                <img src="https://i.postimg.cc/nrdx6WwH/image-e806256b.jpg" alt="Bharara" decoding="async" class="max-h-full max-w-full object-contain">
                             </div>
                             <span class="text-[11px] text-gray-400 group-hover:text-gold uppercase tracking-wider font-medium">Bharara</span>
                         </button>
 
                         <button type="button" onclick="setBrand('Armaf')" class="brand-logo-btn group flex flex-col items-center space-y-1.5 focus:outline-none shrink-0" data-brand="Armaf">
-                            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-darkBg border border-white/10 p-2 flex items-center justify-center group-hover:border-gold transition-colors">
-                                <img src="https://i.postimg.cc/8kwTJFk3/image-fb4cd271.jpg" alt="Armaf" loading="lazy" decoding="async" class="max-h-full max-w-full object-contain">
+                            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-darkBg border border-white/10 p-2 flex items-center justify-center group-hover:border-gold transition-colors duration-150">
+                                <img src="https://i.postimg.cc/8kwTJFk3/image-fb4cd271.jpg" alt="Armaf" decoding="async" class="max-h-full max-w-full object-contain">
                             </div>
                             <span class="text-[11px] text-gray-400 group-hover:text-gold uppercase tracking-wider font-medium">Armaf</span>
                         </button>
 
                         <button type="button" onclick="setBrand('Camara')" class="brand-logo-btn group flex flex-col items-center space-y-1.5 focus:outline-none shrink-0" data-brand="Camara">
-                            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-darkBg border border-white/10 p-2 flex items-center justify-center group-hover:border-gold transition-colors">
-                                <img src="https://i.postimg.cc/ZYjJB9Kv/image-e097b1f7.jpg" alt="Camara" loading="lazy" decoding="async" class="max-h-full max-w-full object-contain">
+                            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-darkBg border border-white/10 p-2 flex items-center justify-center group-hover:border-gold transition-colors duration-150">
+                                <img src="https://i.postimg.cc/ZYjJB9Kv/image-e097b1f7.jpg" alt="Camara" decoding="async" class="max-h-full max-w-full object-contain">
                             </div>
                             <span class="text-[11px] text-gray-400 group-hover:text-gold uppercase tracking-wider font-medium">Camara</span>
                         </button>
 
                         <button type="button" onclick="setBrand('Cavayelo')" class="brand-logo-btn group flex flex-col items-center space-y-1.5 focus:outline-none shrink-0" data-brand="Cavayelo">
-                            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-darkBg border border-white/10 p-2 flex items-center justify-center group-hover:border-gold transition-colors">
-                                <img src="https://i.postimg.cc/s2prVx0H/image-75286dbe.jpg" alt="Cavayelo" loading="lazy" decoding="async" class="max-h-full max-w-full object-contain">
+                            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-darkBg border border-white/10 p-2 flex items-center justify-center group-hover:border-gold transition-colors duration-150">
+                                <img src="https://i.postimg.cc/s2prVx0H/image-75286dbe.jpg" alt="Cavayelo" decoding="async" class="max-h-full max-w-full object-contain">
                             </div>
                             <span class="text-[11px] text-gray-400 group-hover:text-gold uppercase tracking-wider font-medium">Cavayelo</span>
                         </button>
 
                         <button type="button" onclick="setBrand('Dumont')" class="brand-logo-btn group flex flex-col items-center space-y-1.5 focus:outline-none shrink-0" data-brand="Dumont">
-                            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-darkBg border border-white/10 p-2 flex items-center justify-center group-hover:border-gold transition-colors">
-                                <img src="https://i.postimg.cc/T1PMq92s/image-3819f99e.jpg" alt="Dumont" loading="lazy" decoding="async" class="max-h-full max-w-full object-contain">
+                            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-darkBg border border-white/10 p-2 flex items-center justify-center group-hover:border-gold transition-colors duration-150">
+                                <img src="https://i.postimg.cc/T1PMq92s/image-3819f99e.jpg" alt="Dumont" decoding="async" class="max-h-full max-w-full object-contain">
                             </div>
                             <span class="text-[11px] text-gray-400 group-hover:text-gold uppercase tracking-wider font-medium">Dumont</span>
                         </button>
 
                         <button type="button" onclick="setBrand('Emper')" class="brand-logo-btn group flex flex-col items-center space-y-1.5 focus:outline-none shrink-0" data-brand="Emper">
-                            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-darkBg border border-white/10 p-2 flex items-center justify-center group-hover:border-gold transition-colors">
-                                <img src="https://i.postimg.cc/05tq5Lcq/image-f3850bfe.jpg" alt="Emper" loading="lazy" decoding="async" class="max-h-full max-w-full object-contain">
+                            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-darkBg border border-white/10 p-2 flex items-center justify-center group-hover:border-gold transition-colors duration-150">
+                                <img src="https://i.postimg.cc/05tq5Lcq/image-f3850bfe.jpg" alt="Emper" decoding="async" class="max-h-full max-w-full object-contain">
                             </div>
                             <span class="text-[11px] text-gray-400 group-hover:text-gold uppercase tracking-wider font-medium">Emper</span>
                         </button>
 
                         <button type="button" onclick="setBrand('Frais et Frais')" class="brand-logo-btn group flex flex-col items-center space-y-1.5 focus:outline-none shrink-0" data-brand="Frais et Frais">
-                            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-darkBg border border-white/10 p-2 flex items-center justify-center group-hover:border-gold transition-colors">
-                                <img src="https://i.postimg.cc/QxwG1cLN/image-2a46a12b.jpg" alt="Frais et Frais" loading="lazy" decoding="async" class="max-h-full max-w-full object-contain">
+                            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-darkBg border border-white/10 p-2 flex items-center justify-center group-hover:border-gold transition-colors duration-150">
+                                <img src="https://i.postimg.cc/QxwG1cLN/image-2a46a12b.jpg" alt="Frais et Frais" decoding="async" class="max-h-full max-w-full object-contain">
                             </div>
                             <span class="text-[11px] text-gray-400 group-hover:text-gold uppercase tracking-wider font-medium">Frais et Frais</span>
                         </button>
 
                         <button type="button" onclick="setBrand('French Avenue')" class="brand-logo-btn group flex flex-col items-center space-y-1.5 focus:outline-none shrink-0" data-brand="French Avenue">
-                            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-darkBg border border-white/10 p-2 flex items-center justify-center group-hover:border-gold transition-colors">
-                                <img src="https://i.postimg.cc/Px20xwzT/image-bef93078.jpg" alt="French Avenue" loading="lazy" decoding="async" class="max-h-full max-w-full object-contain">
+                            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-darkBg border border-white/10 p-2 flex items-center justify-center group-hover:border-gold transition-colors duration-150">
+                                <img src="https://i.postimg.cc/Px20xwzT/image-bef93078.jpg" alt="French Avenue" decoding="async" class="max-h-full max-w-full object-contain">
                             </div>
                             <span class="text-[11px] text-gray-400 group-hover:text-gold uppercase tracking-wider font-medium">French Avenue</span>
                         </button>
 
                         <button type="button" onclick="setBrand('L’Haya')" class="brand-logo-btn group flex flex-col items-center space-y-1.5 focus:outline-none shrink-0" data-brand="L’Haya">
-                            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-darkBg border border-white/10 p-2 flex items-center justify-center group-hover:border-gold transition-colors">
-                                <img src="https://i.postimg.cc/fT31zkV8/image-2712a069.jpg" alt="L’Haya" loading="lazy" decoding="async" class="max-h-full max-w-full object-contain">
+                            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-darkBg border border-white/10 p-2 flex items-center justify-center group-hover:border-gold transition-colors duration-150">
+                                <img src="https://i.postimg.cc/fT31zkV8/image-2712a069.jpg" alt="L’Haya" decoding="async" class="max-h-full max-w-full object-contain">
                             </div>
                             <span class="text-[11px] text-gray-400 group-hover:text-gold uppercase tracking-wider font-medium">L’Haya</span>
                         </button>
 
                         <button type="button" onclick="setBrand('Lattafa')" class="brand-logo-btn group flex flex-col items-center space-y-1.5 focus:outline-none shrink-0" data-brand="Lattafa">
-                            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-darkBg border border-white/10 p-2 flex items-center justify-center group-hover:border-gold transition-colors">
-                                <img src="https://i.postimg.cc/PqH7Q42b/image-fdf15c33.jpg" alt="Lattafa" loading="lazy" decoding="async" class="max-h-full max-w-full object-contain">
+                            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-darkBg border border-white/10 p-2 flex items-center justify-center group-hover:border-gold transition-colors duration-150">
+                                <img src="https://i.postimg.cc/PqH7Q42b/image-fdf15c33.jpg" alt="Lattafa" decoding="async" class="max-h-full max-w-full object-contain">
                             </div>
                             <span class="text-[11px] text-gray-400 group-hover:text-gold uppercase tracking-wider font-medium">Lattafa</span>
                         </button>
 
                         <button type="button" onclick="setBrand('Maison Alhambra')" class="brand-logo-btn group flex flex-col items-center space-y-1.5 focus:outline-none shrink-0" data-brand="Maison Alhambra">
-                            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-darkBg border border-white/10 p-2 flex items-center justify-center group-hover:border-gold transition-colors">
-                                <img src="https://i.postimg.cc/8kYn0DZ4/image-514baed0.jpg" alt="Maison Alhambra" loading="lazy" decoding="async" class="max-h-full max-w-full object-contain">
+                            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-darkBg border border-white/10 p-2 flex items-center justify-center group-hover:border-gold transition-colors duration-150">
+                                <img src="https://i.postimg.cc/8kYn0DZ4/image-514baed0.jpg" alt="Maison Alhambra" decoding="async" class="max-h-full max-w-full object-contain">
                             </div>
                             <span class="text-[11px] text-gray-400 group-hover:text-gold uppercase tracking-wider font-medium">Maison Alhambra</span>
                         </button>
 
                         <button type="button" onclick="setBrand('Mirada')" class="brand-logo-btn group flex flex-col items-center space-y-1.5 focus:outline-none shrink-0" data-brand="Mirada">
-                            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-darkBg border border-white/10 p-2 flex items-center justify-center group-hover:border-gold transition-colors">
-                                <img src="https://i.postimg.cc/Bn97Jp92/image-25959e4c.jpg" alt="Mirada" loading="lazy" decoding="async" class="max-h-full max-w-full object-contain">
+                            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-darkBg border border-white/10 p-2 flex items-center justify-center group-hover:border-gold transition-colors duration-150">
+                                <img src="https://i.postimg.cc/Bn97Jp92/image-25959e4c.jpg" alt="Mirada" decoding="async" class="max-h-full max-w-full object-contain">
                             </div>
                             <span class="text-[11px] text-gray-400 group-hover:text-gold uppercase tracking-wider font-medium">Mirada</span>
                         </button>
 
                         <button type="button" onclick="setBrand('Náutica')" class="brand-logo-btn group flex flex-col items-center space-y-1.5 focus:outline-none shrink-0" data-brand="Náutica">
-                            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-darkBg border border-white/10 p-2 flex items-center justify-center group-hover:border-gold transition-colors">
-                                <img src="https://i.postimg.cc/SssDgt8f/image-ce63ae47.jpg" alt="Náutica" loading="lazy" decoding="async" class="max-h-full max-w-full object-contain">
+                            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-darkBg border border-white/10 p-2 flex items-center justify-center group-hover:border-gold transition-colors duration-150">
+                                <img src="https://i.postimg.cc/SssDgt8f/image-ce63ae47.jpg" alt="Náutica" decoding="async" class="max-h-full max-w-full object-contain">
                             </div>
                             <span class="text-[11px] text-gray-400 group-hover:text-gold uppercase tracking-wider font-medium">Náutica</span>
                         </button>
 
                         <button type="button" onclick="setBrand('Rasasi')" class="brand-logo-btn group flex flex-col items-center space-y-1.5 focus:outline-none shrink-0" data-brand="Rasasi">
-                            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-darkBg border border-white/10 p-2 flex items-center justify-center group-hover:border-gold transition-colors">
-                                <img src="https://i.postimg.cc/PJvKjpSD/image-241b30dc.jpg" alt="Rasasi" loading="lazy" decoding="async" class="max-h-full max-w-full object-contain">
+                            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-darkBg border border-white/10 p-2 flex items-center justify-center group-hover:border-gold transition-colors duration-150">
+                                <img src="https://i.postimg.cc/PJvKjpSD/image-241b30dc.jpg" alt="Rasasi" decoding="async" class="max-h-full max-w-full object-contain">
                             </div>
                             <span class="text-[11px] text-gray-400 group-hover:text-gold uppercase tracking-wider font-medium">Rasasi</span>
                         </button>
 
                         <button type="button" onclick="setBrand('Rayhaan')" class="brand-logo-btn group flex flex-col items-center space-y-1.5 focus:outline-none shrink-0" data-brand="Rayhaan">
-                            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-darkBg border border-white/10 p-2 flex items-center justify-center group-hover:border-gold transition-colors">
-                                <img src="https://i.postimg.cc/L4qMXx7j/image-7e5463a8.jpg" alt="Rayhaan" loading="lazy" decoding="async" class="max-h-full max-w-full object-contain">
+                            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-darkBg border border-white/10 p-2 flex items-center justify-center group-hover:border-gold transition-colors duration-150">
+                                <img src="https://i.postimg.cc/L4qMXx7j/image-7e5463a8.jpg" alt="Rayhaan" decoding="async" class="max-h-full max-w-full object-contain">
                             </div>
                             <span class="text-[11px] text-gray-400 group-hover:text-gold uppercase tracking-wider font-medium">Rayhaan</span>
                         </button>
@@ -658,7 +605,6 @@
 
         <!-- BANNER DE ASESORÍA RÁPIDA PARA REGALOS NAVIDEÑOS E INDECISOS -->
         <div class="mb-8 bg-gradient-to-r from-[#241315] via-[#221d0f] to-[#132219] border border-gold/40 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4 relative overflow-hidden">
-            <i class="fa-solid fa-snowflake text-gold/10 text-6xl absolute right-24 -bottom-4 pointer-events-none"></i>
             <div class="flex items-center space-x-3.5 text-center sm:text-left relative z-10">
                 <div class="w-11 h-11 rounded-full bg-xmasRed/35 border border-gold/50 flex items-center justify-center text-gold shrink-0">
                     <i class="fa-solid fa-gift text-lg"></i>
@@ -668,7 +614,7 @@
                     <p class="text-xs text-gray-300">Cuéntanos qué estilos o notas te gustan y te recomendamos tu fragancia ideal al instante.</p>
                 </div>
             </div>
-            <button type="button" onclick="openAdviceWhatsApp()" class="relative z-10 w-full sm:w-auto shrink-0 bg-gold hover:bg-gold-light text-darkBg font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition-colors flex items-center justify-center space-x-2">
+            <button type="button" onclick="openAdviceWhatsApp()" class="relative z-10 w-full sm:w-auto shrink-0 bg-gold hover:bg-gold-light text-darkBg font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition-colors duration-150 flex items-center justify-center space-x-2">
                 <i class="fa-brands fa-whatsapp text-base"></i>
                 <span>Pedir Asesoría</span>
             </button>
@@ -692,12 +638,12 @@
     <!-- BOTÓN FLOTANTE DE WHATSAPP Y BOTÓN VOLVER ARRIBA -->
     <div class="fixed bottom-5 right-5 z-40 flex flex-col items-center space-y-3">
         <button type="button" id="scroll-top-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" title="Volver arriba"
-            class="opacity-0 pointer-events-none transition-opacity duration-200 w-11 h-11 rounded-full bg-cardBg border border-gold/40 hover:border-gold text-gold shadow-xl flex items-center justify-center">
+            class="opacity-0 pointer-events-none transition-opacity duration-150 w-11 h-11 rounded-full bg-cardBg border border-gold/40 hover:border-gold text-gold shadow-lg flex items-center justify-center">
             <i class="fa-solid fa-arrow-up text-sm"></i>
         </button>
 
         <button type="button" onclick="openAdviceWhatsApp()" title="Chatear por WhatsApp"
-            class="relative w-14 h-14 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-white shadow-xl flex items-center justify-center transition-transform hover:scale-105">
+            class="relative w-14 h-14 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-white shadow-lg flex items-center justify-center transition-colors duration-150">
             <span class="absolute -top-1 -left-1 w-5 h-5 rounded-full bg-xmasRed border border-gold flex items-center justify-center text-[10px] text-gold-light">
                 <i class="fa-solid fa-holly-berry"></i>
             </span>
@@ -707,7 +653,7 @@
 
     <!-- CART DRAWER MODAL -->
     <div id="cart-modal" class="fixed inset-0 z-50 bg-black/75 hidden flex justify-end">
-        <div class="bg-cardBg w-full max-w-md h-full flex flex-col border-l border-gold/25 shadow-2xl">
+        <div class="bg-cardBg w-full max-w-md h-full flex flex-col border-l border-gold/25 shadow-xl">
             <div class="p-5 border-b border-gold/20 flex items-center justify-between bg-gradient-to-r from-cardBg to-[#221416]">
                 <div class="flex items-center space-x-2">
                     <i class="fa-solid fa-gift text-gold"></i>
@@ -740,7 +686,7 @@
                     </div>
                 </div>
 
-                <button type="button" onclick="checkoutWhatsApp()" class="w-full bg-gradient-to-r from-gold-dark via-gold to-gold-light text-darkBg font-bold py-3 px-4 rounded-xl shadow-lg hover:opacity-90 transition-opacity flex items-center justify-center space-x-2">
+                <button type="button" onclick="checkoutWhatsApp()" class="w-full bg-gradient-to-r from-gold-dark via-gold to-gold-light text-darkBg font-bold py-3 px-4 rounded-xl shadow hover:opacity-90 transition-opacity duration-150 flex items-center justify-center space-x-2">
                     <i class="fa-brands fa-whatsapp text-xl"></i>
                     <span>Enviar Pedido por WhatsApp</span>
                 </button>
@@ -753,24 +699,22 @@
         <div class="max-w-7xl mx-auto space-y-6">
             <div class="flex flex-col items-center space-y-2">
                 <div class="flex items-center space-x-2 text-gold">
-                    <i class="fa-solid fa-snowflake text-xs"></i>
                     <p class="font-serif text-base font-bold tracking-wider">J.B. HOUSE</p>
-                    <i class="fa-solid fa-snowflake text-xs"></i>
                 </div>
                 <p class="text-gold-light/90 font-medium">✨ Felices Fiestas • La psicología de la atracción hecha aroma ✨</p>
                 <p>Importación y distribución de alta perfumería 100% original en Ecuador.</p>
             </div>
 
             <div class="flex flex-wrap justify-center items-center gap-4 sm:gap-6 pt-2">
-                <a href="https://www.tiktok.com/@j.b.house?is_from_webapp=1&sender_device=pc" target="_blank" class="flex items-center space-x-2 bg-darkBg border border-gold/30 hover:border-gold px-4 py-2 rounded-xl text-gray-200 transition-colors">
+                <a href="https://www.tiktok.com/@j.b.house?is_from_webapp=1&sender_device=pc" target="_blank" class="flex items-center space-x-2 bg-darkBg border border-gold/30 hover:border-gold px-4 py-2 rounded-xl text-gray-200 transition-colors duration-150">
                     <i class="fa-brands fa-tiktok text-gold text-base"></i>
                     <span>@j.b.house</span>
                 </a>
-                <a href="https://www.tiktok.com/@steveen.loor24?is_from_webapp=1&sender_device=pc" target="_blank" class="flex items-center space-x-2 bg-darkBg border border-gold/30 hover:border-gold px-4 py-2 rounded-xl text-gray-200 transition-colors">
+                <a href="https://www.tiktok.com/@steveen.loor24?is_from_webapp=1&sender_device=pc" target="_blank" class="flex items-center space-x-2 bg-darkBg border border-gold/30 hover:border-gold px-4 py-2 rounded-xl text-gray-200 transition-colors duration-150">
                     <i class="fa-brands fa-tiktok text-gold text-base"></i>
                     <span>@steveen.loor24</span>
                 </a>
-                <a href="mailto:housejb373@gmail.com" class="flex items-center space-x-2 bg-darkBg border border-gold/30 hover:border-gold px-4 py-2 rounded-xl text-gray-200 transition-colors">
+                <a href="mailto:housejb373@gmail.com" class="flex items-center space-x-2 bg-darkBg border border-gold/30 hover:border-gold px-4 py-2 rounded-xl text-gray-200 transition-colors duration-150">
                     <i class="fa-solid fa-envelope text-gold text-base"></i>
                     <span>housejb373@gmail.com</span>
                 </a>
@@ -2098,10 +2042,7 @@
             if (customerNameField) customerNameField.value = name;
 
             if (modal) {
-                modal.classList.add('opacity-0', 'pointer-events-none');
-                setTimeout(() => {
-                    modal.classList.add('hidden');
-                }, 250);
+                modal.classList.add('hidden');
             }
         }
 
@@ -2325,19 +2266,18 @@
                     ? 'bg-red-950/90 text-red-300 border-red-500/50' 
                     : 'bg-green-950/90 text-green-300 border-green-500/50';
 
-                // Las primeras 6 tarjetas cargan rápido; el resto bajo demanda al hacer scroll
-                const imgLoadingAttr = index < 6 ? 'eager' : 'lazy';
+                const imgLoadingAttr = index < 9 ? 'eager' : 'lazy';
 
                 const carouselControls = p.image2 ? `
-                    <button type="button" onclick="toggleProductImage(event, ${p.id}, '${p.image}', '${p.image2}')" class="absolute left-2 top-1/2 -translate-y-1/2 bg-black/70 hover:bg-gold hover:text-darkBg text-white w-8 h-8 rounded-full flex items-center justify-center transition-colors z-10">
+                    <button type="button" onclick="toggleProductImage(event, ${p.id}, '${p.image}', '${p.image2}')" class="absolute left-2 top-1/2 -translate-y-1/2 bg-black/70 hover:bg-gold hover:text-darkBg text-white w-8 h-8 rounded-full flex items-center justify-center transition-colors duration-150 z-10">
                         <i class="fa-solid fa-chevron-left text-xs"></i>
                     </button>
-                    <button type="button" onclick="toggleProductImage(event, ${p.id}, '${p.image}', '${p.image2}')" class="absolute right-2 top-1/2 -translate-y-1/2 bg-black/70 hover:bg-gold hover:text-darkBg text-white w-8 h-8 rounded-full flex items-center justify-center transition-colors z-10">
+                    <button type="button" onclick="toggleProductImage(event, ${p.id}, '${p.image}', '${p.image2}')" class="absolute right-2 top-1/2 -translate-y-1/2 bg-black/70 hover:bg-gold hover:text-darkBg text-white w-8 h-8 rounded-full flex items-center justify-center transition-colors duration-150 z-10">
                         <i class="fa-solid fa-chevron-right text-xs"></i>
                     </button>
                     <div class="absolute bottom-3 left-1/2 -translate-x-1/2 flex space-x-1.5 z-10 pointer-events-none">
-                        <span id="dot1-${p.id}" class="w-2 h-2 rounded-full bg-gold transition-all"></span>
-                        <span id="dot2-${p.id}" class="w-2 h-2 rounded-full bg-white/40 transition-all"></span>
+                        <span id="dot1-${p.id}" class="w-2 h-2 rounded-full bg-gold"></span>
+                        <span id="dot2-${p.id}" class="w-2 h-2 rounded-full bg-white/40"></span>
                     </div>
                 ` : '';
 
@@ -2349,26 +2289,25 @@
                 const safeHouse = p.house.replace(/'/g, "\\'");
 
                 const actionButton = isAgotado
-                    ? `<button type="button" onclick="inquireOutOfStock('${safeName}', '${safeHouse}')" class="w-full bg-red-950/30 hover:bg-red-900/50 border border-red-500/35 text-red-200 font-medium py-2.5 px-3 rounded-xl text-xs sm:text-sm transition-colors flex items-center justify-center space-x-2">
+                    ? `<button type="button" onclick="inquireOutOfStock('${safeName}', '${safeHouse}')" class="w-full bg-red-950/30 hover:bg-red-900/50 border border-red-500/35 text-red-200 font-medium py-2.5 px-3 rounded-xl text-xs sm:text-sm transition-colors duration-150 flex items-center justify-center space-x-2">
                         <i class="fa-brands fa-whatsapp text-green-400 text-base"></i>
                         <span>Consultar Disponibilidad / Encargo</span>
                        </button>`
-                    : `<button type="button" onclick="addToCart(${p.id})" class="w-full bg-white/5 hover:bg-gold hover:text-darkBg border border-white/10 hover:border-gold text-white font-medium py-2.5 rounded-xl text-sm transition-colors flex items-center justify-center space-x-2">
+                    : `<button type="button" onclick="addToCart(${p.id})" class="w-full bg-white/5 hover:bg-gold hover:text-darkBg border border-white/10 hover:border-gold text-white font-medium py-2.5 rounded-xl text-sm transition-colors duration-150 flex items-center justify-center space-x-2">
                         <i class="fa-solid fa-gift"></i>
                         <span>Añadir al Pedido</span>
                        </button>`;
 
                 const card = document.createElement('div');
-                card.className = 'bg-cardBg border border-white/10 rounded-2xl overflow-hidden flex flex-col justify-between hover:border-gold/50 transition-colors duration-200 shadow-lg group relative';
+                card.className = 'bg-cardBg border border-white/10 rounded-2xl overflow-hidden flex flex-col justify-between hover:border-gold/50 transition-colors duration-150 shadow group relative';
                 card.innerHTML = `
-                    <i class="fa-solid fa-snowflake text-gold/10 text-xl absolute top-14 right-3 pointer-events-none z-10"></i>
                     <div>
                         <div onclick="openLightbox(${p.id})" class="relative h-64 overflow-hidden bg-darkBg cursor-zoom-in">
-                            <img id="prod-img-${p.id}" data-current="1" src="${p.image}" alt="${p.name}" loading="${imgLoadingAttr}" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300 ${isAgotado ? 'opacity-80' : ''}">
+                            <img id="prod-img-${p.id}" data-current="1" src="${p.image}" alt="${p.name}" loading="${imgLoadingAttr}" decoding="async" class="w-full h-full object-cover ${isAgotado ? 'opacity-80' : ''}">
                             <span class="absolute top-3 left-3 bg-black/75 text-xs px-3 py-1 rounded-full font-medium border ${tagClass} z-10 pointer-events-none">
                                 ${p.tag}
                             </span>
-                            <span class="absolute top-3 right-3 bg-black/70 text-white/80 text-xs w-7 h-7 rounded-full flex items-center justify-center border border-white/10 opacity-80 group-hover:opacity-100 group-hover:text-gold transition-opacity z-10 pointer-events-none">
+                            <span class="absolute top-3 right-3 bg-black/70 text-white/80 text-xs w-7 h-7 rounded-full flex items-center justify-center border border-white/10 z-10 pointer-events-none">
                                 <i class="fa-solid fa-expand text-[11px]"></i>
                             </span>
                             ${carouselControls}
@@ -2445,14 +2384,12 @@
                 return;
             }
 
-            itemsEl.innerHTML = '';
             let total = 0;
-
-            cart.forEach(item => {
+            const htmlRows = cart.map(item => {
                 const subtotal = item.price * item.quantity;
                 total += subtotal;
 
-                itemsEl.innerHTML += `
+                return `
                     <div class="py-4 flex justify-between items-center text-sm border-b border-white/5">
                         <div class="space-y-1">
                             <h4 class="font-bold text-white">${item.name}</h4>
@@ -2468,8 +2405,9 @@
                         </div>
                     </div>
                 `;
-            });
+            }).join('');
 
+            itemsEl.innerHTML = htmlRows;
             totalEl.textContent = `$${total.toFixed(2)}`;
         }
 
@@ -2521,68 +2459,6 @@
             window.open(url, '_blank');
         }
 
-        /* ANIMACIÓN DE NIEVE LIGERA Y PAUSABLE */
-        function initSnow() {
-            const canvas = document.getElementById('snow-canvas');
-            if (!canvas) return;
-            const ctx = canvas.getContext('2d');
-            let width = canvas.width = window.innerWidth;
-            let height = canvas.height = window.innerHeight;
-            let animId = null;
-
-            window.addEventListener('resize', () => {
-                width = canvas.width = window.innerWidth;
-                height = canvas.height = window.innerHeight;
-            }, { passive: true });
-
-            const flakeCount = width < 640 ? 14 : 22;
-            const flakes = Array.from({ length: flakeCount }, () => ({
-                x: Math.random() * width,
-                y: Math.random() * height,
-                r: Math.random() * 2 + 0.8,
-                d: Math.random() * 0.9 + 0.35,
-                drift: (Math.random() - 0.5) * 0.5,
-                gold: Math.random() > 0.55,
-                alpha: Math.random() * 0.45 + 0.25
-            }));
-
-            function drawSnow() {
-                if (document.hidden) {
-                    animId = null;
-                    return;
-                }
-                ctx.clearRect(0, 0, width, height);
-                for (let i = 0; i < flakes.length; i++) {
-                    const f = flakes[i];
-                    ctx.beginPath();
-                    ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-                    ctx.fillStyle = f.gold
-                        ? `rgba(243, 229, 171, ${f.alpha})`
-                        : `rgba(255, 255, 255, ${f.alpha * 0.8})`;
-                    ctx.fill();
-
-                    f.y += f.d;
-                    f.x += f.drift;
-
-                    if (f.y > height) {
-                        f.y = -5;
-                        f.x = Math.random() * width;
-                    }
-                    if (f.x > width) f.x = 0;
-                    if (f.x < 0) f.x = width;
-                }
-                animId = requestAnimationFrame(drawSnow);
-            }
-
-            document.addEventListener('visibilitychange', () => {
-                if (!document.hidden && !animId) {
-                    drawSnow();
-                }
-            });
-
-            drawSnow();
-        }
-
         window.addEventListener('scroll', () => {
             const topBtn = document.getElementById('scroll-top-btn');
             if (!topBtn) return;
@@ -2598,7 +2474,6 @@
         document.addEventListener('DOMContentLoaded', () => {
             checkAccess();
             renderProducts();
-            initSnow();
         });
     </script>
 </body>
